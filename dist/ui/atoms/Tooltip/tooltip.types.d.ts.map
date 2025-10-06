@@ -1,0 +1,1 @@
+{"version":3,"file":"tooltip.types.d.ts","sourceRoot":"","sources":["../../../../src/ui/atoms/Tooltip/tooltip.types.ts"],"names":[],"mappings":";AAAA,MAAM,MAAM,YAAY,GAAG;IACzB,QAAQ,EAAE,KAAK,CAAC,SAAS,CAAC;IAC1B,IAAI,EAAE,MAAM,CAAC;IACb,SAAS,CAAC,EAAE,MAAM,CAAC;IACnB,QAAQ,CAAC,EAAE,KAAK,GAAG,QAAQ,CAAC;CAE7B,CAAA"}

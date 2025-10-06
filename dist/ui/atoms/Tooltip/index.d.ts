@@ -1,0 +1,3 @@
+export { default as Tooltip } from './Tooltip';
+export type { TooltipProps } from './tooltip.types';
+//# sourceMappingURL=index.d.ts.map

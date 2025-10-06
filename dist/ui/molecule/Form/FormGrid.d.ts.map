@@ -1,0 +1,1 @@
+{"version":3,"file":"FormGrid.d.ts","sourceRoot":"","sources":["../../../../src/ui/molecule/Form/FormGrid.tsx"],"names":[],"mappings":"AAAA,OAAO,KAAK,EAAE,EAAE,KAAK,SAAS,EAAE,MAAM,OAAO,CAAC;AAE9C,UAAU,aAAa;IACrB,QAAQ,EAAE,SAAS,CAAC;IACpB,IAAI,CAAC,EAAE,CAAC,GAAG,CAAC,GAAG,CAAC,GAAG,CAAC,CAAC;CACtB;AAEA,QAAA,MAAM,QAAQ,EAAE,KAAK,CAAC,EAAE,CAAC,aAAa,CAatC,CAAC;AAGF,eAAe,QAAQ,CAAC"}
