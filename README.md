@@ -1,160 +1,191 @@
-# Arkho Button
+# Librería Arkho UI
 
-A customizable React Button component built with TypeScript and Tailwind CSS.
+Una librería completa de componentes UI para React construida con TypeScript y Tailwind CSS, siguiendo principios de diseño atómico.
 
-## Features
+## Características
 
-- 🎨 Multiple variants (primary, secondary, outline, danger)
-- 📏 Three sizes (sm, md, lg)
-- ⚡ Loading state with spinner
-- 🎯 Fully customizable with custom configurations
-- 📱 Responsive and accessible
-- 🎭 Built with class-variance-authority for type-safe variants
+- 🧩 **Diseño Atómico**: Componentes organizados desde átomos hasta plantillas
+- 🎨 **Múltiples Variantes**: Sistema de diseño consistente en todos los componentes
+- 📏 **Tamaños Responsivos**: Opciones de tamaño flexibles para todas las pantallas
+- ⚡ **TypeScript**: Seguridad de tipos completa y soporte IntelliSense
+- 🎯 **Personalizable**: Amplias opciones de personalización con Tailwind CSS
+- 📱 **Accesible**: Construido siguiendo mejores prácticas de accesibilidad
+- 🎭 **Storybook**: Documentación completa y ejemplos interactivos
+- 🎨 **Sistema de Diseño**: Tokens consistentes y soporte de temas
 
-## Installation
 
-```bash
-npm install @tu-usuario/arkho-button
-```
 
-### Peer Dependencies
+## Arquitectura de Componentes
 
-This library requires the following peer dependencies:
+La librería sigue principios de diseño atómico:
 
-```bash
-npm install react react-dom tailwindcss
-```
+- **Átomos**: Bloques básicos de construcción (Button, Input, Label, etc.)
+- **Moléculas**: Combinaciones simples de átomos (ButtonGroup, Footer, Header, etc.)
+- **Organismos**: Secciones complejas de UI (DataTable, Layout, etc.)
+- **Plantillas**: Diseños a nivel de página (DashboardTemplate, LoginTemplate, etc.)
 
-## Usage
+## Uso
 
-### Basic Usage
+### Uso Básico
 
 ```tsx
-import { Button } from '@tu-usuario/arkho-button';
+import { Button, ButtonGroup, Header, Footer } from ' ';
 
 function App() {
   return (
     <div>
-      <Button>Click me</Button>
-      <Button variant="secondary">Secondary</Button>
-      <Button variant="outline" size="lg">Large Outline</Button>
-      <Button variant="danger" loading>Loading...</Button>
+      {/* Átomos */}
+      <Button variant="primary">Haz clic aquí</Button>
+      
+      {/* Moléculas */}
+      <ButtonGroup 
+        items={[
+          { label: 'Guardar', onClick: () => {} },
+          { label: 'Cancelar', onClick: () => {} }
+        ]} 
+      />
+      
+      <Header 
+        user={{ name: 'Juan Pérez', email: 'juan@ejemplo.com', role: 'Admin', initials: 'JP' }}
+        onLogout={() => {}}
+      />
+      
+      <Footer 
+        brand="Mi App"
+        links={[
+          { label: 'Inicio', href: '/' },
+          { label: 'Acerca de', href: '/acerca' }
+        ]}
+      />
     </div>
   );
 }
 ```
 
-### Available Variants
+## Componentes Disponibles
 
-- `primary` - Blue background with white text
-- `secondary` - White background with blue text and border
-- `outline` - Gray background with border
-- `danger` - Red background with white text
+### Átomos
+- **Button**: Botones interactivos con múltiples variantes
+- **Input**: Campos de entrada de formulario con estados de validación
+- **Label**: Etiquetas de formulario con soporte de accesibilidad
+- **Avatar**: Imágenes de perfil de usuario con iniciales de respaldo
+- **Badge**: Indicadores de estado y etiquetas
+- **Modal**: Diálogos superpuestos y ventanas emergentes
+- **Tooltip**: Ayuda contextual e información
+- **Icons**: Conjunto completo de iconos
+- **Cards**: Contenedores de contenido
+- **Alert**: Mensajes de notificación
+- **Breadcrumb**: Migas de pan de navegación
+- **Checkbox**: Casillas de verificación de formulario
+- **Pagination**: Controles de navegación de página
+- **Select**: Selección desplegable
+- **Sidebar**: Barra lateral de navegación
+- **Skeleton**: Marcadores de posición de carga
+- **Table**: Tablas de datos
 
-### Available Sizes
+### Moléculas
+- **ButtonGroup**: Botones de acción agrupados
+- **Footer**: Pie de página con enlaces y redes sociales
+- **Header**: Encabezado de aplicación con menú de usuario
+- **UserMenu**: Menú desplegable de perfil de usuario
+- **Form**: Componentes de formulario (FormGrid, FormSection)
 
-- `sm` - Small button (h-8)
-- `md` - Medium button (h-10) - default
-- `lg` - Large button (h-12)
+### Organismos
+- **DataTable**: Tablas de datos avanzadas con ordenamiento y filtrado
+- **Layout**: Componentes de diseño de página
 
-### Custom Configuration
+### Plantillas
+- **DashboardTemplate**: Diseño de página de panel de control
+- **LoginTemplate**: Diseño de página de autenticación
+- **FormTemplate**: Diseño de página de formulario
+- **FilterGridTemplate**: Diseño de página de filtro y cuadrícula
 
-You can provide custom styling by passing a `config` prop:
+## Documentación de Storybook
 
-```tsx
-import { Button, ButtonConfig } from '@tu-usuario/arkho-button';
+La librería incluye documentación completa de Storybook con ejemplos interactivos:
 
-const customConfig: ButtonConfig = {
-  variants: {
-    variant: {
-      primary: "bg-purple-500 text-white hover:bg-purple-700",
-      secondary: "bg-gray-100 text-purple-500 border border-purple-500",
-      outline: "border border-purple-500 text-purple-500 hover:bg-purple-50",
-      danger: "bg-red-500 text-white hover:bg-red-600",
-    },
-    size: {
-      sm: "h-8 px-3 text-xs",
-      md: "h-10 px-4 text-sm",
-      lg: "h-12 px-6 text-base",
-    },
-  },
-  defaultVariants: {
-    variant: "primary",
-    size: "md",
-  },
-};
-
-function App() {
-  return (
-    <Button config={customConfig} variant="primary">
-      Custom Styled Button
-    </Button>
-  );
-}
+```bash
+# Iniciar Storybook
+npm run storybook
 ```
 
-### Props
+Todos los componentes están documentados con:
+- Controles interactivos
+- Múltiples variantes y estados
+- Ejemplos de uso
+- Guías de accesibilidad
+- Tokens de diseño
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `variant` | `"primary" \| "secondary" \| "outline" \| "danger"` | `"primary"` | Button variant |
-| `size` | `"sm" \| "md" \| "lg"` | `"md"` | Button size |
-| `loading` | `boolean` | `false` | Show loading spinner |
-| `config` | `ButtonConfig` | `defaultConfig` | Custom button configuration |
-| `className` | `string` | - | Additional CSS classes |
-| `disabled` | `boolean` | `false` | Disable the button |
-| `children` | `ReactNode` | - | Button content |
+## Estilos
 
-## Styling
+Esta librería usa Tailwind CSS para los estilos. Necesitas tener Tailwind CSS instalado y configurado en tu proyecto.
 
-This component uses Tailwind CSS classes. You need to have Tailwind CSS installed and configured in your project.
+### Configuración de Tailwind
 
-### Tailwind Configuration
-
-Make sure your `tailwind.config.js` includes the library's content:
+Asegúrate de que tu `tailwind.config.js` incluya el contenido de la librería:
 
 ```js
 module.exports = {
   content: [
     "./src/**/*.{js,ts,jsx,tsx}",
-    "./node_modules/@tu-usuario/arkho-button/**/*.{js,ts,jsx,tsx}", // Add this line
+    "./node_modules/@tu-usuario/arkho-ui/**/*.{js,ts,jsx,tsx}", // Agrega esta línea
   ],
-  // ... rest of your config
+  // ... resto de tu configuración
 }
 ```
 
-### Required Tailwind Classes
+### Sistema de Diseño
 
-The component uses these Tailwind classes:
-- Layout: `inline-flex`, `items-center`, `justify-center`
-- Sizing: `h-8`, `h-10`, `h-12`, `px-3`, `px-4`, `px-6`
-- Typography: `text-xs`, `text-sm`, `text-base`, `font-medium`
-- Colors: Various background and text colors
-- Effects: `hover:`, `focus:`, `disabled:`, `transition-colors`
-- Borders: `border`, `rounded-lg`
-- Animations: `animate-spin`
+La librería sigue un sistema de diseño consistente con:
+- **Paleta de Colores**: Colores primarios, secundarios, éxito, advertencia, peligro y neutros
+- **Tipografía**: Tamaños y pesos de fuente consistentes
+- **Espaciado**: Escala de espaciado estandarizada
+- **Sombras**: Sistema de sombras consistente
+- **Radio de Borde**: Valores unificados de radio de borde
+- **Transiciones**: Animaciones y transiciones suaves
 
-## Development
+## Desarrollo
 
 ```bash
-# Install dependencies
+# Instalar dependencias
 npm install
 
-# Build the library
+# Iniciar Storybook para desarrollo
+npm run storybook
+
+# Construir la librería
 npm run build
 
-# Development mode with watch
+# Modo desarrollo con watch
 npm run dev
+
+# Ejecutar pruebas
+npm test
 ```
 
-## License
+## Estructura del Proyecto
+
+```
+src/
+├── ui/
+│   ├── atoms/          # Componentes básicos
+│   ├── molecule/       # Componentes compuestos
+│   ├── organism/       # Componentes complejos
+│   └── templates/      # Diseños de página
+├── stories/           # Historias de Storybook
+│   ├── atoms/         # Historias de átomos
+│   └── molecule/      # Historias de moléculas
+└── utils/             # Funciones utilitarias
+```
+
+## Licencia
 
 MIT
 
-## Contributing
+## Contribuir
 
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add some amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
+1. Haz fork del repositorio
+2. Crea tu rama de funcionalidad (`git checkout -b feature/funcionalidad-increible`)
+3. Confirma tus cambios (`git commit -m 'Agregar alguna funcionalidad increíble'`)
+4. Envía a la rama (`git push origin feature/funcionalidad-increible`)
+5. Abre un Pull Request
