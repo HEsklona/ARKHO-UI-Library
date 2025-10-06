@@ -1,6 +1,6 @@
 {
-  "name": "he-button-custom-library",
-  "version": "0.0.1-rc.5",
+  "name": "ARKHO Ui Library",
+  "version": "0.0.1-rc.1",
   "description": "A customizable React Button component with Tailwind CSS",
   "main": "dist/index.js",
   "module": "dist/index.esm.js",
@@ -15,7 +15,7 @@
     "tailwind",
     "typescript"
   ],
-  "author": "Tu Nombre",
+  "author": "Haider Escalona",
   "license": "MIT",
   "peerDependencies": {
     "react": ">=16.8.0",
